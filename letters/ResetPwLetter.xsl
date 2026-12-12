@@ -24,24 +24,60 @@
 		</head>
 		<body>
 			<xsl:call-template name="head" /> <!-- header.xsl -->
-
+			<!-- <xsl:call-template name="senderReceiver" /> SenderReceiver.xsl -->
+			<br/>
 			<xsl:call-template name="toWhomIsConcerned" /> <!-- mailReason.xsl -->
-
+			<div class="messageArea">
 				<div class="messageBody">
-					<p>@@bodyTextBeforeLink@@
+					<table role='presentation'  cellspacing="0" cellpadding="5" border="0">
+		              <tr>
+		              	<td>
+							@@bodyTextBeforeLink@@
 														<a>
 		                        <xsl:attribute name="href">
 		                          <xsl:value-of select="notification_data/reset_pw_url" />
 		                        </xsl:attribute>
 								@@linkLabel@@</a>
-							@@bodyTextAfterLink@@
-					</p>
-
-					<p>@@signature@@<br />
-					<xsl:value-of select="notification_data/organization_unit/name" />
-					</p>
-
-		        </div>
+							@@bodyTextAfterLink@@<br/>
+		                </td>
+		              </tr>
+		            </table>
+					<table role='presentation' >
+						<tr>
+							<td>@@signature@@</td>
+						</tr>
+						<tr>
+							<td>
+								<xsl:value-of select="notification_data/organization_unit/name" />
+							</td>
+						</tr>
+						<xsl:if test="notification_data/organization_unit/address/city !=''">
+							<tr>
+								<td>
+									<xsl:value-of select="notification_data/organization_unit/address/city" />
+								</td>
+							</tr>
+						</xsl:if>
+						<xsl:if test="notification_data/organization_unit/address/country !=''">
+							<tr>
+								<td>
+									<xsl:value-of select="notification_data/organization_unit/address/country" />
+								</td>
+							</tr>
+						</xsl:if>
+							<tr>
+								<td>
+									
+								</td>
+							</tr>
+							<tr>
+								<td>
+									Library Hours: http://www.lib.berkeley.edu/hours
+								</td>
+							</tr>
+					</table>
+		          </div>
+				</div>
 			<xsl:call-template name="lastFooter" /> <!-- footer.xsl -->
 		</body>
 	</html>

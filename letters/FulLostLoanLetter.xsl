@@ -1,111 +1,143 @@
 <?xml version="1.0" encoding="utf-8"?>
-
-<xsl:stylesheet version="1.0"
-xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
-
-<xsl:include href="header.xsl" />
-<xsl:include href="senderReceiver.xsl" />
-<xsl:include href="mailReason.xsl" />
-<xsl:include href="footer.xsl" />
-<xsl:include href="style.xsl" />
-<xsl:include href= "recordTitle.xsl" />
-
-<xsl:template match="/">
-	<html>
-		<head>
-		<xsl:call-template name="generalStyle" />
-		</head>
-
-			<body>
-			<xsl:attribute name="style">
-				<xsl:call-template name="bodyStyleCss" /> <!-- style.xsl -->
-			</xsl:attribute>
-
-				<xsl:call-template name="head" /> <!-- header.xsl -->
-				<xsl:call-template name="senderReceiver" /> <!-- SenderReceiver.xsl -->
-
-				<br />
-				<xsl:call-template name="toWhomIsConcerned" /> <!-- mailReason.xsl -->
-
-
-				<table cellspacing="0" cellpadding="5" border="0">
-				<tr>
-				<td>
-					<h>@@inform_you_item_below@@ </h>
-					<h> @@decalred_as_lost@@</h>
-				</td>
-				</tr>
-				</table>
-
-				<table cellpadding="5" class="listing">
-				<xsl:attribute name="style">
-					<xsl:call-template name="mainTableStyleCss" /> <!-- style.xsl -->
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<xsl:include href="header.xsl"/>
+	<xsl:include href="senderReceiver.xsl"/>
+	<xsl:include href="mailReason.xsl"/>
+	<xsl:include href="footer.xsl"/>
+	<xsl:include href="style.xsl"/>
+	<xsl:template match="/">
+		<html>
+			<xsl:if test="notification_data/languages/string">
+				<xsl:attribute name="lang">
+					<xsl:value-of select="notification_data/languages/string"/>
 				</xsl:attribute>
-
-				<xsl:for-each select="notification_data">
-				<table>
+			</xsl:if>
+			<head>
+				<title>
+					<xsl:value-of select="notification_data/general_data/subject"/>
+				</title>
+				<xsl:call-template name="generalStyle"/>
+			</head>
+			<body>
+				<xsl:attribute name="style">
+					<xsl:call-template name="bodyStyleCss"/>
+					<!-- style.xsl -->
+				</xsl:attribute>
+				<xsl:call-template name="head"/>
+				<!-- header.xsl -->
+				<xsl:call-template name="senderReceiver"/>
+				<!-- SenderReceiver.xsl -->
+				<br/>
+				<xsl:call-template name="toWhomIsConcerned"/>
+				<table role='presentation' cellspacing="0" cellpadding="5" border="0">
 					<tr>
 						<td>
-						<b>@@lost_item@@ :</b> <xsl:value-of select="item_loan/title"/>
-						<br />
-				         	<b> @@by@@ :</b><xsl:value-of select="item_loan/author"/>
-						<br />
-						<b>@@library@@ :</b><xsl:value-of select="organization_unit/name"/>
-						<br />
-						<b>@@loan_date@@ :</b><xsl:value-of select="item_loan/loan_date"/>
-						<br />
-						<b>@@due_date@@ :</b><xsl:value-of select="item_loan/due_date"/>
-						<br />
-						<b>@@barcode@@ :</b><xsl:value-of select="item_loan/barcode"/>
-						<br />
-						<b>@@call_number@@ :</b><xsl:value-of select="phys_item_display/call_number"/>
-						<br />
-<br>
-</br>
-						<b>@@charged_with_fines_fees@@ </b>
+							<h>@@inform_you_item_below@@ </h>
+							<h>@@borrowed_by_you@@ @@decalred_as_lost@@</h>
 						</td>
 					</tr>
 				</table>
-				</xsl:for-each>
-
 				<table cellpadding="5" class="listing">
-				<xsl:attribute name="style">
-					<xsl:call-template name="mainTableStyleCss" /> <!-- style.xsl -->
-				</xsl:attribute>
-					<tr>
-						<th>@@fee_type@@</th>
-						<th>@@fee_amount@@</th>
-						<th>@@note@@</th>
-					</tr>
-					<xsl:for-each select="notification_data/fines_fees_list/user_fines_fees">
-					<tr>
-						<td><xsl:value-of select="fine_fee_type_display"/></td>
-						<td><xsl:value-of select="fine_fee_ammount/normalized_sum"/>&#160;<xsl:value-of select="fine_fee_ammount/currency"/></td>
-						<td><xsl:value-of select="ff"/></td>
-					</tr>
+					<xsl:attribute name="style">
+						<xsl:call-template name="mainTableStyleCss"/>
+						<!-- style.xsl -->
+					</xsl:attribute>
+					<xsl:for-each select="notification_data">
+						<table role='presentation'>
+							<tr>
+								<td>
+									<strong>@@lost_item@@: </strong>
+									<!--		<xsl:value-of select="item_loan/title"/> -->
+									<a>
+										<xsl:attribute name="href">
+											<xsl:value-of select='concat("https://search.library.berkeley.edu/discovery/fulldisplay?docid=alma", item_loan/mms_id, "&amp;vid=01UCS_BER:UCB&amp;lang=en" )'/>
+										</xsl:attribute>
+										<xsl:value-of select="item_loan/title"/>
+									</a>
+									<br/>
+									<strong>@@description@@: </strong>
+									<xsl:value-of select="item_loan/description"/>
+									<br/>
+									<strong> @@by@@: </strong>
+									<xsl:value-of select="item_loan/author"/>
+									<br/>
+									<strong>@@library@@: </strong>
+									<xsl:value-of select="organization_unit/name"/>
+									<br/>
+									<strong>@@loan_date@@: </strong>
+									<xsl:value-of select="item_loan/loan_date"/>
+									<br/>
+									<strong>@@due_date@@: </strong>
+									<xsl:value-of select="item_loan/due_date"/>
+									<br/>
+									<strong>@@barcode@@: </strong>
+									<xsl:value-of select="item_loan/barcode"/>
+									<br/>
+									<strong>@@call_number@@: </strong>
+									<xsl:choose>
+										<xsl:when test="/notification_data/request/display/barcode/alt_call_number !='' ">
+											<xsl:value-of select="/notification_data/request/display/barcode/alt_call_number"/>
+										</xsl:when>
+										<xsl:otherwise>
+											<xsl:value-of select="phys_item_display/call_number"/>
+										</xsl:otherwise>
+									</xsl:choose>
+									<br/>
+									<br/>
+									<strong>@@charged_with_fines_fees@@ </strong>
+								</td>
+							</tr>
+						</table>
 					</xsl:for-each>
-
-				</table>
-				<br />
-				<br />
+					<table role='presentation' cellpadding="5" class="listing">
+						<xsl:attribute name="style">
+							<xsl:call-template name="mainTableStyleCss"/>
+							<!-- style.xsl -->
+						</xsl:attribute>
+						<tr>
+							<th>@@fee_type@@</th>
+							<th>@@fee_amount@@</th>
+							<th>@@note@@</th>
+						</tr>
+						<xsl:for-each select="notification_data/fines_fees_list/user_fines_fees">
+							<tr>
+								<td>
+									<xsl:value-of select="fine_fee_type_display"/>
+								</td>
+								<td>
+									<xsl:value-of select="fine_fee_ammount/normalized_sum"/>&#160;<xsl:value-of select="fine_fee_ammount/currency"/>
+								</td>
+								<td>
+									<xsl:value-of select="ff"/>
+								</td>
+							</tr>
+						</xsl:for-each>
+					</table>
+					<br/>
+					<br/>
 				@@additional_info_1@@
-				<br />
+				<br/>
 				@@additional_info_2@@
-				<br />
-				<table>
-
-						<tr><td>@@sincerely@@</td></tr>
-						<tr><td>@@department@@</td></tr>
-
+				<br/>
+					<table role='presentation'>
+						<tr>
+							<td>@@sincerely@@</td>
+						</tr>
+						<tr>
+							<td>@@department@@</td>
+						</tr>
+						<tr>
+							<td/>
+						</tr>
+						<tr>
+							<td>Library Hours: http://www.lib.berkeley.edu/hours</td>
+						</tr>
+					</table>
 				</table>
-				</table>
-				<br />
-                                <!-- footer.xsl -->
-				<xsl:call-template name="lastFooter" />
-                               <xsl:call-template name="contactUs" />
-                               <xsl:call-template name="myAccount" />
+				<br/>
+				<xsl:call-template name="lastFooter"/>
+				<!-- footer.xsl -->
 			</body>
-	</html>
-</xsl:template>
-
+		</html>
+	</xsl:template>
 </xsl:stylesheet>

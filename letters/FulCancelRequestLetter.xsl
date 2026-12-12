@@ -1,173 +1,345 @@
 <?xml version="1.0" encoding="utf-8"?>
-<xsl:stylesheet version="1.0"
-	xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
-	<xsl:include href="header.xsl" />
-	<xsl:include href="senderReceiver.xsl" />
-	<xsl:include href="mailReason.xsl" />
-	<xsl:include href="footer.xsl" />
-	<xsl:include href="style.xsl" />
-	<xsl:include href="recordTitle.xsl" />
-	<xsl:template match="/">
-	<html lang="en" dir="ltr">
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+	<xsl:include href="header.xsl"/>
+	<xsl:include href="senderReceiver.xsl"/>
+	<xsl:include href="mailReason.xsl"/>
+	<xsl:include href="footer.xsl"/>
+	<xsl:include href="style.xsl"/>
+	<xsl:include href="recordTitle.xsl"/>
+	<xsl:template match="/"> 
+		<html>
+			<xsl:if test="notification_data/languages/string">
+				<xsl:attribute name="lang">
+					<xsl:value-of select="notification_data/languages/string"/>
+				</xsl:attribute>
+			</xsl:if>
 			<head>
-			<title><xsl:value-of select="notification_data/general_data/subject"/></title>
-				<xsl:call-template name="generalStyle" />
+				<title>
+					<xsl:value-of select="notification_data/general_data/subject"/>
+				</title>
+				<xsl:call-template name="generalStyle"/>
 			</head>
 			<body>
 				<xsl:attribute name="style">
-				<xsl:call-template name="bodyStyleCss" /> <!-- style.xsl -->
-			</xsl:attribute>
-				<xsl:call-template name="head" /> <!-- header.xsl -->
-				<xsl:call-template name="senderReceiver" /> <!-- SenderReceiver.xsl -->
-				<xsl:call-template name="toWhomIsConcerned" /> <!-- mailReason.xsl -->
-
+					<xsl:call-template name="bodyStyleCss"/>
+					<!-- style.xsl -->
+				</xsl:attribute>
+				<xsl:call-template name="head"/>
+				<!-- header.xsl -->
+				<xsl:call-template name="senderReceiver"/>
+				<!-- SenderReceiver.xsl -->
+				<xsl:call-template name="toWhomIsConcerned"/>
+				<!-- mailReason.xsl -->
+				<div class="messageArea">
 					<div class="messageBody">
-						<p>@@on@@
-									<xsl:value-of select="notification_data/general_data/current_date" />
-									@@we_cancel_y_req_of@@
-									<xsl:value-of select="notification_data/request/create_date" />
-									@@detailed_below@@:
-								</p>
-							<p><xsl:call-template name="recordTitle" /></p> <!-- recordTitle.xsl -->
+						<table role='presentation' cellspacing="0" cellpadding="5" border="0">
+							<tr>
+								<td>
+									@@on@@
+									<xsl:value-of select="notification_data/general_data/current_date"/>   
 
-							<p>
+									@@we_cancel_y_req_of@@
+									<xsl:value-of select="notification_data/request/create_date"/>   
+
+									@@detailed_below@@ :
+								</td>
+							</tr>
+							<tr>
+								<td>
+									<xsl:call-template name="recordTitle"/>
+									<!-- recordTitle.xsl -->
+								</td>
+							</tr>
 							<!-- <xsl:if test="notification_data/metadata/title != ''">
-										<b>@@title@@: </b>
-										<xsl:value-of select="notification_data/metadata/title" /><br />
+								<tr>
+									<td>
+										<strong>@@title@@: </strong>
+										<xsl:value-of select="notification_data/metadata/title" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/journal_title != ''">
-										<b> @@journal_title@@: </b>
-										<xsl:value-of select="notification_data/metadata/journal_title" /><br />
+								<tr>
+									<td>
+										<strong> @@journal_title@@: </strong>
+										<xsl:value-of select="notification_data/metadata/journal_title" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/author != ''">
-										<b> @@author@@: </b>
-										<xsl:value-of select="notification_data/metadata/author" /><br />
+								<tr>
+									<td>
+										<strong> @@author@@: </strong>
+										<xsl:value-of select="notification_data/metadata/author" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/author_initials != ''">
-										<b>@@author_initials@@: </b>
-										<xsl:value-of select="notification_data/metadata/author_initials" /><br />
+								<tr>
+									<td>
+										<strong>@@author_initials@@: </strong>
+										<xsl:value-of select="notification_data/metadata/author_initials" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/edition != ''">
-										<b> @@edition@@: </b>
-										<xsl:value-of select="notification_data/metadata/edition" /><br />
+								<tr>
+									<td>
+										<strong> @@edition@@: </strong>
+										<xsl:value-of select="notification_data/metadata/edition" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/identifier != ''">
-										<b>@@identifier@@: </b>
-										<xsl:value-of select="notification_data/metadata/identifier" /><br />
+								<tr>
+									<td>
+										<strong>@@identifier@@: </strong>
+										<xsl:value-of select="notification_data/metadata/identifier" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/lccn != ''">
-										<b> @@lccn@@: </b>
-										<xsl:value-of select="notification_data/metadata/lccn" /><br />
+								<tr>
+									<td>
+										<strong> @@lccn@@: </strong>
+										<xsl:value-of select="notification_data/metadata/lccn" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/issn != ''">
-										<b>@@issn@@: </b>
-										<xsl:value-of select="notification_data/metadata/issn" /><br />
+								<tr>
+									<td>
+										<strong>@@issn@@: </strong>
+										<xsl:value-of select="notification_data/metadata/issn" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/isbn != ''">
-										<b> @@isbn@@: </b>
-										<xsl:value-of select="notification_data/metadata/isbn" /><br />
+								<tr>
+									<td>
+										<strong> @@isbn@@: </strong>
+										<xsl:value-of select="notification_data/metadata/isbn" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/oclc_nr != ''">
-										<b> @@oclc_nr@@: </b>
-										<xsl:value-of select="notification_data/metadata/oclc_nr" /><br />
+								<tr>
+									<td>
+										<strong> @@oclc_nr@@: </strong>
+										<xsl:value-of select="notification_data/metadata/oclc_nr" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/doi != ''">
-										<b>@@doi@@: </b>
-										<xsl:value-of select="notification_data/metadata/doi" /><br />
+								<tr>
+									<td>
+										<strong>@@doi@@: </strong>
+										<xsl:value-of select="notification_data/metadata/doi" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/pmid != ''">
-										<b> @@pmid@@: </b>
-										<xsl:value-of select="notification_data/metadata/pmid" /><br />
+								<tr>
+									<td>
+										<strong> @@pmid@@: </strong>
+										<xsl:value-of select="notification_data/metadata/pmid" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/publisher != ''">
-										<b> @@publisher@@: </b>
-										<xsl:value-of select="notification_data/metadata/publisher" /><br />
+								<tr>
+									<td>
+										<strong> @@publisher@@: </strong>
+										<xsl:value-of select="notification_data/metadata/publisher" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/publication_date != ''">
-										<b>@@publication_date@@: </b>
-										<xsl:value-of select="notification_data/metadata/publication_date" /><br />
+								<tr>
+									<td>
+										<strong>@@publication_date@@: </strong>
+										<xsl:value-of select="notification_data/metadata/publication_date" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/place_of_publication != ''">
-										<b> @@place_of_publication@@: </b>
-										<xsl:value-of select="notification_data/metadata/place_of_publication" /><br />
+								<tr>
+									<td>
+										<strong> @@place_of_publication@@: </strong>
+										<xsl:value-of select="notification_data/metadata/place_of_publication" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/additional_person_name != ''">
-										<b> @@additional_person_name@@: </b>
-										<xsl:value-of select="notification_data/metadata/additional_person_name" /><br />
+								<tr>
+									<td>
+										<strong> @@additional_person_name@@: </strong>
+										<xsl:value-of select="notification_data/metadata/additional_person_name" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/source != ''">
-										<b>@@source@@: </b>
-										<xsl:value-of select="notification_data/metadata/source" /><br />
+								<tr>
+									<td>
+										<strong>@@source@@: </strong>
+										<xsl:value-of select="notification_data/metadata/source" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/series_title_number != ''">
-										<b> @@series_title_number@@: </b>
-										<xsl:value-of select="notification_data/metadata/series_title_number" /><br />
+								<tr>
+									<td>
+										<strong> @@series_title_number@@: </strong>
+										<xsl:value-of select="notification_data/metadata/series_title_number" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/call_number != ''">
-										<b> @@call_number@@: </b>
-										<xsl:value-of select="notification_data/metadata/call_number" /><br />
+								<tr>
+									<td>
+										<strong> @@call_number@@: </strong>
+										<xsl:value-of select="notification_data/metadata/call_number" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/volume != ''">
-										<b>@@volume@@: </b>
-										<xsl:value-of select="notification_data/metadata/volume" /><br />
+								<tr>
+									<td>
+										<strong>@@volume@@: </strong>
+										<xsl:value-of select="notification_data/metadata/volume" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/part != ''">
-										<b> @@part@@: </b>
-										<xsl:value-of select="notification_data/metadata/part" /><br />
+								<tr>
+									<td>
+										<strong> @@part@@: </strong>
+										<xsl:value-of select="notification_data/metadata/part" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/chapter != ''">
-										<b> @@chapter@@: </b>
-										<xsl:value-of select="notification_data/metadata/chapter" /><br />
+								<tr>
+									<td>
+										<strong> @@chapter@@: </strong>
+										<xsl:value-of select="notification_data/metadata/chapter" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/pages != ''">
-										<b>@@pages@@: </b>
-										<xsl:value-of select="notification_data/metadata/pages" /><br />
+								<tr>
+									<td>
+										<strong>@@pages@@: </strong>
+										<xsl:value-of select="notification_data/metadata/pages" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/start_page != ''">
-										<b> @@start_page@@: </b>
-										<xsl:value-of select="notification_data/metadata/start_page" /><br />
+								<tr>
+									<td>
+										<strong> @@start_page@@: </strong>
+										<xsl:value-of select="notification_data/metadata/start_page" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/end_pagee != ''">
-										<b> @@end_page@@: </b>
-										<xsl:value-of select="notification_data/metadata/end_page" /><br />
+								<tr>
+									<td>
+										<strong> @@end_page@@: </strong>
+										<xsl:value-of select="notification_data/metadata/end_page" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/issue != ''">
-										<b>@@issue@@: </b>
-										<xsl:value-of select="notification_data/metadata/issue" /><br />
+								<tr>
+									<td>
+										<strong>@@issue@@: </strong>
+										<xsl:value-of select="notification_data/metadata/issue" />
+									</td>
+								</tr>
 							</xsl:if>
 							<xsl:if test="notification_data/metadata/note != ''">
-										<b> @@note@@: </b>
-										<xsl:value-of select="notification_data/metadata/note" /><br />
+								<tr>
+									<td>
+										<strong> @@note@@: </strong>
+										<xsl:value-of select="notification_data/metadata/note" />
+									</td>
+								</tr>
 							</xsl:if> -->
-
-
 							<xsl:if test="notification_data/request/start_time != ''">
-										<b> @@start_time@@: </b>
-										<xsl:value-of select="notification_data/booking_start_time_str" /><br />
+								<tr>
+									<td>
+										<strong> @@start_time@@: </strong>
+										<xsl:value-of select="notification_data/booking_start_time_str"/>
+									</td>
+								</tr>
 							</xsl:if>
-						<xsl:if test="notification_data/request/end_time != ''">
-										<b> @@end_time@@: </b>
-										<xsl:value-of select="notification_data/booking_end_time_str" /><br />
+							<xsl:if test="notification_data/request/end_time != ''">
+								<tr>
+									<td>
+										<strong> @@end_time@@: </strong>
+										<xsl:value-of select="notification_data/booking_end_time_str"/>
+									</td>
+								</tr>
 							</xsl:if>
-						<!-- <xsl:if test="notification_data/request/note != ''">
-										<b> @@request_note@@: </b>
-										<xsl:value-of select="notification_data/request/note" /><br />
-							</xsl:if> -->
-							<xsl:if test="notification_data/request/status_note_display != ''">
-									<b> @@reason_deleting_request@@: </b>
-									<xsl:value-of select="notification_data/request/status_note_display" /><br />
+							<xsl:if test="notification_data/request/note != ''">
+								<tr>
+									<td>
+										<strong> @@request_note@@: </strong>
+										<xsl:value-of select="notification_data/request/note"/>
+									</td>
+								</tr>
 							</xsl:if>
+							<tr>
+								<td>
+									<strong> @@reason_deleting_request@@: </strong>
+									<xsl:value-of select="notification_data/request/status_note_display"/>
+								</td>
+							</tr>
 							<xsl:if test="notification_data/request/cancel_reason != ''">
-										<b> @@request_cancellation_note@@: </b>
-										<xsl:value-of select="notification_data/request/cancel_reason" /><br />
+								<tr>
+									<td>
+										<strong> @@request_cancellation_note@@: </strong>
+										
+										<xsl:choose>
+										
+											<xsl:when test="/notification_data/request/status_note_display='Supplier rejected the request'"> 
+										
+												There was an error processing this request. Please contact the Resource Sharing Division at <a href="mailto:cuy-library@berkeley.edu">cuy-library@berkeley.edu</a> for assistance with requesting this item.
+											
+											</xsl:when>
+											
+											<xsl:otherwise>
+										
+												<xsl:value-of select="notification_data/request/cancel_reason"/>
+												
+											</xsl:otherwise>
+										
+										</xsl:choose>
+									</td>
+								</tr>
 							</xsl:if>
-						</p>
-
-	<p><span>@@sincerely@@</span><br />
-	<span>@@department@@</span></p>
-</div>
-
-				<xsl:call-template name="lastFooter" /> <!-- footer.xsl -->
+						</table>
+						<br/>
+						<table role='presentation'>
+							<tr>
+								<td>@@sincerely@@</td>
+							</tr>
+							<tr>
+								<td>@@department@@</td>
+							</tr>
+														<tr>
+								<td></td>
+							</tr>
+							<tr>
+								<td>Library Hours: http://www.lib.berkeley.edu/hours</td>
+							</tr>
+						</table>
+					</div>
+				</div>
+				<xsl:call-template name="lastFooter"/>
+				<!-- footer.xsl -->
+				<xsl:call-template name="contactUs"/>
 			</body>
 		</html>
 	</xsl:template>

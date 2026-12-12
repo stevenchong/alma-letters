@@ -40,79 +40,24 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
 			<table role='presentation' >
 				<xsl:variable name="registrationStatus"><xsl:value-of select="notification_data/delivery_registration/status"/></xsl:variable>
-				<xsl:variable name="periodUnit"><xsl:value-of select="notification_data/delivery_registration/period_unit"/></xsl:variable>
-				<xsl:variable name="sessionPeriodUnit"><xsl:value-of select="notification_data/delivery_registration/session_period_unit"/></xsl:variable>
-				<xsl:variable name="includeGracePeriodInSessionPeriod">
-				    <xsl:value-of select="notification_data/delivery_registration/include_grace_period_in_session_period"/>
-				</xsl:variable>
 				<xsl:choose>
 					<xsl:when test="$registrationStatus = 'REGISTERED'">
 						<tr><td>@@register_successfully@@ &#34;<xsl:value-of select="notification_data/delivery_registration/title"></xsl:value-of>&#34; </td></tr>
-						<xsl:choose>
-							<xsl:when test="$periodUnit != ''">
-								<tr><td>@@notification_sent@@</td></tr>
-								<tr><td> @@you_will_have@@ <xsl:value-of select="notification_data/delivery_registration/grace_period"></xsl:value-of> <xsl:value-of select="concat(' ', $periodUnit)" /> @@to_start_viewing@@</td></tr>
-                                <xsl:choose>
-                                    <xsl:when test="$includeGracePeriodInSessionPeriod = 'true'">
-                                         <tr><td> @@you_will_have@@ <xsl:value-of select="notification_data/delivery_registration/session_period"></xsl:value-of> <xsl:value-of select="concat(' ', $sessionPeriodUnit)" /> @@to_view_resource@@</td></tr>
-                                    </xsl:when>
-                                    <xsl:otherwise>
-                                         <tr><td> @@once_started_viewing@@ @@you_will_have@@ <xsl:value-of select="notification_data/delivery_registration/session_period"></xsl:value-of> <xsl:value-of select="concat(' ', $sessionPeriodUnit)" /> @@to_view_resource@@</td></tr>
-                                    </xsl:otherwise>
-                                </xsl:choose>
-							</xsl:when>
-							<xsl:otherwise>
-								<tr><td>@@current_queue_position@@ <xsl:value-of select="notification_data/delivery_registration/number_in_queue"/> @@in_queue@@</td></tr>
-								<tr><td> </td></tr>
-								<tr><td>@@notification_sent@@ @@you_will_have@@ <xsl:value-of select="notification_data/delivery_registration/grace_period"></xsl:value-of> @@within_minutes@@</td></tr>
-							</xsl:otherwise>
-						</xsl:choose>
+						<tr><td>@@current_queue_position@@ <xsl:value-of select="notification_data/delivery_registration/number_in_queue"/> @@in_queue@@</td></tr>
+						<tr><td> </td></tr>
+						<tr><td>@@notification_sent@@ @@you_will_have@@ <xsl:value-of select="notification_data/delivery_registration/grace_period"></xsl:value-of> @@within_minutes@@</td></tr>
 					</xsl:when>				
 					<xsl:when test="$registrationStatus = 'ITEM_AVAILABLE'">						
 						<xsl:variable name="deliveryUrl"><xsl:value-of select="notification_data/delivery_registration/delivery_url"/></xsl:variable>
 						<tr><td>&#34;<xsl:value-of select="notification_data/delivery_registration/title"></xsl:value-of>&#34; @@item_available@@</td></tr>
-						<xsl:choose>
-							<xsl:when test="$periodUnit != '' and $deliveryUrl != ''">
-								<tr><td><strong><a href="{$deliveryUrl}" target="_blank">@@here@@</a></strong>&#160;</td></tr>
-								<tr><td>@@you_have@@ <xsl:value-of select="notification_data/delivery_registration/grace_period"></xsl:value-of> <xsl:value-of select="concat(' ', $periodUnit)" /> @@to_start_viewing@@</td></tr>
-                                <xsl:choose>
-                                    <xsl:when test="$includeGracePeriodInSessionPeriod = 'true'">
-                                         <tr><td> @@you_will_have@@ <xsl:value-of select="notification_data/delivery_registration/session_period"></xsl:value-of> <xsl:value-of select="concat(' ', $sessionPeriodUnit)" /> @@to_view_resource@@</td></tr>
-                                    </xsl:when>
-                                    <xsl:otherwise>
-                                         <tr><td> @@once_started_viewing@@ @@you_will_have@@ <xsl:value-of select="notification_data/delivery_registration/session_period"></xsl:value-of> <xsl:value-of select="concat(' ', $sessionPeriodUnit)" /> @@to_view_resource@@</td></tr>
-                                    </xsl:otherwise>
-                                </xsl:choose>
-							</xsl:when>
-							<xsl:when test="$periodUnit != '' and $deliveryUrl = ''">
-								<tr><td>@@you_have@@ <xsl:value-of select="notification_data/delivery_registration/grace_period"></xsl:value-of> <xsl:value-of select="concat(' ', $periodUnit)" /> @@to_start_viewing@@</td></tr>
-                                <xsl:choose>
-                                    <xsl:when test="$includeGracePeriodInSessionPeriod = 'true'">
-                                         <tr><td> @@you_will_have@@ <xsl:value-of select="notification_data/delivery_registration/session_period"></xsl:value-of> <xsl:value-of select="concat(' ', $sessionPeriodUnit)" /> @@to_view_resource@@</td></tr>
-                                    </xsl:when>
-                                    <xsl:otherwise>
-                                         <tr><td> @@once_started_viewing@@ @@you_will_have@@ <xsl:value-of select="notification_data/delivery_registration/session_period"></xsl:value-of> <xsl:value-of select="concat(' ', $sessionPeriodUnit)" /> @@to_view_resource@@</td></tr>
-                                    </xsl:otherwise>
-                                </xsl:choose>
-							</xsl:when>
-							<xsl:when test="$periodUnit = '' and $deliveryUrl = ''">
-								<tr><td>@@you_have@@ <xsl:value-of select="notification_data/delivery_registration/grace_period"></xsl:value-of> @@within_minutes@@</td></tr>
-							</xsl:when>
-							<xsl:otherwise>
-								<tr><td><strong><a href="{$deliveryUrl}" target="_blank">@@here@@</a></strong>&#160;</td></tr>
-								<tr><td>@@you_have@@ <xsl:value-of select="notification_data/delivery_registration/grace_period"></xsl:value-of> @@within_minutes@@</td></tr>
-							</xsl:otherwise>
-						</xsl:choose>
+						<tr><td><strong><a href="{$deliveryUrl}" target="_blank">@@here@@</a></strong>&#160;</td></tr>
+						<tr><td>@@you_have@@ <xsl:value-of select="notification_data/delivery_registration/grace_period"></xsl:value-of> @@within_minutes@@</td></tr>
 					</xsl:when>				
 					<xsl:when test="$registrationStatus = 'GRACE_PERIOD_EXPIRED'">						
 						<xsl:variable name="deliveryUrl"><xsl:value-of select="notification_data/delivery_registration/delivery_url"/></xsl:variable>
 						<tr><td>@@time_accessing@@ &#34;<xsl:value-of select="notification_data/delivery_registration/title"></xsl:value-of>&#34; @@has_expired@@</td></tr>
 						<tr><td>@@you_can_reregister@@ </td></tr>
-						<xsl:choose>
-							<xsl:when test="$deliveryUrl != ''">
-								<tr><td><strong><a href="{$deliveryUrl}" target="_blank">@@register@@</a></strong>&#160;</td></tr>
-							</xsl:when>
-						</xsl:choose>
+						<tr><td><strong><a href="{$deliveryUrl}" target="_blank">@@register@@</a></strong>&#160;</td></tr>
 					</xsl:when>
 					<xsl:when test="$registrationStatus = 'REMOVED'">						
 						<tr><td>@@removed@@ &#34;<xsl:value-of select="notification_data/delivery_registration/title"></xsl:value-of>&#34;</td></tr>
@@ -127,6 +72,8 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 			<table role='presentation' >
 				<tr><td>@@sincerely@@</td></tr>
 				<tr><td>@@department@@</td></tr>
+				<tr><td></td></tr>
+				<tr><td>Library Hours: http://www.lib.berkeley.edu/hours</td></tr>
 			</table>
 
           </div>

@@ -1,16 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+<xsl:stylesheet version="1.0"
+xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
 <xsl:include href="header.xsl" />
-<xsl:include href="mailReason.xsl" />
+<xsl:include href="senderReceiver.xsl" />
 <xsl:include href="footer.xsl" />
 <xsl:include href="style.xsl" />
 
 <xsl:template match="/">
-	<html lang="en" dir="ltr">
+	<html>
+			<xsl:if test="notification_data/languages/string">
+				<xsl:attribute name="lang">
+					<xsl:value-of select="notification_data/languages/string"/>
+				</xsl:attribute>
+			</xsl:if>
+
 		<head>
-			<title><xsl:value-of select="notification_data/general_data/subject"/></title>
+				<title>
+					<xsl:value-of select="notification_data/general_data/subject"/>
+				</title>
+
 		<xsl:call-template name="generalStyle" />
 		</head>
 
@@ -20,15 +30,37 @@
 			</xsl:attribute>
 
 				<xsl:call-template name="head" /> <!-- header.xsl -->
-                                <xsl:call-template name="toWhomIsConcerned" /> <!-- mailReason.xsl -->
-<div class="messageBody">
-	<p><span>@@inform_you_item_below@@ </span><span>@@decalred_as_lost@@</span></p>
+				<xsl:call-template name="senderReceiver" /> <!-- SenderReceiver.xsl -->
+
+				<br />
+
+
+				<table role='presentation'  cellspacing="0" cellpadding="5" border="0">
+				<tr>
+				<td>
+					<h>@@inform_you_item_below@@ </h>
+					<h>@@borrowed_by_you@@ @@decalred_as_lost@@</h>
+				</td>
+				</tr>
+				</table>
+
+				<table role='presentation'  cellpadding="5" class="listing">
+					<xsl:attribute name="style">
+						<xsl:call-template name="mainTableStyleCss" /> <!-- style.xsl -->
+					</xsl:attribute>
 
 					<xsl:for-each select="notification_data/loans_by_library/library_loans_for_display">
-								<table cellpadding="5" class="listing">
+						<tr>
+							<td>
+								<table role='presentation'  cellpadding="5" class="listing">
 									<xsl:attribute name="style">
 										<xsl:call-template name="mainTableStyleCss" />
 									</xsl:attribute>
+									<tr align="center" bgcolor="#f5f5f5">
+										<td colspan="8">
+											<h3><xsl:value-of select="organization_unit/name" /></h3>
+										</td>
+									</tr>
 									<tr>
 										<th>@@lost_item@@</th>
 										<th>@@description@@</th>
@@ -42,36 +74,76 @@
 
 									<xsl:for-each select="item_loans/overdue_and_lost_loan_notification_display">
 										<tr>
-											<td><xsl:value-of select="item_loan/title"/></td>
+																								<td>
+														<a>
+															<xsl:attribute name="href">
+																<xsl:value-of select='concat("https://search.library.berkeley.edu/discovery/fulldisplay?docid=alma", item_loan/mms_id, "&amp;vid=01UCS_BER:UCB&amp;lang=en" )'/>
+															</xsl:attribute>
+															<xsl:value-of select="item_loan/title"/>
+														</a>
+													</td>
+											
+											
+								<!--			<td><xsl:value-of select="item_loan/title"/></td>  -->
 											<td><xsl:value-of select="item_loan/description"/></td>
 											<td><xsl:value-of select="physical_item_display_for_printing/library_name"/></td>
 											<td><xsl:value-of select="item_loan/loan_date"/></td>
 											<td><xsl:value-of select="item_loan/due_date"/></td>
 											<td><xsl:value-of select="item_loan/barcode"/></td>
-											<td><xsl:value-of select="physical_item_display_for_printing/call_number"/></td>
+											
+											
+											
+											
+											<td>
+											<xsl:choose>
+													<xsl:when test="/notification_data/loans_by_library/library_loans_for_display/item_loans/overdue_and_lost_loan_notification_display/item_loan/physical_item/alternative_call_number !='' ">	
+											
+											<xsl:value-of select="/notification_data/loans_by_library/library_loans_for_display/item_loans/overdue_and_lost_loan_notification_display/item_loan/physical_item/alternative_call_number"/>
+											
+											</xsl:when>
+													<xsl:otherwise>
+											
+											
+											<xsl:value-of select="physical_item_display_for_printing/call_number"/>
+											
+											</xsl:otherwise>
+												</xsl:choose>
+											
+											</td>
 											<td>
 												<xsl:for-each select="fines_fees_list/user_fines_fees">
-													<b><xsl:value-of select="fine_fee_type_display"/>: </b><xsl:value-of select="fine_fee_ammount/sum"/>&#160;<xsl:value-of select="fine_fee_ammount/currency"/>&#160;<xsl:value-of select="ff"/>
+													<strong><xsl:value-of select="fine_fee_type_display"/>: </strong><xsl:value-of select="fine_fee_ammount/normalized_sum"/>&#160;<xsl:value-of select="fine_fee_ammount/currency"/>&#160;<xsl:value-of select="ff"/>
 													<br />
 												</xsl:for-each>
 											</td>
 										</tr>
 									</xsl:for-each>
 								</table>
+							</td>
+						</tr>
+						<hr/><br/>
 					</xsl:for-each>
-
 					<xsl:if test="notification_data/overdue_notification_fee_amount/sum !=''">
-						<p><b>@@overdue_notification_fee@@</b>
-								<xsl:value-of select="notification_data/overdue_notification_fee_amount/sum"/>&#160;<xsl:value-of select="notification_data/overdue_notification_fee_amount/currency"/>&#160;<xsl:value-of select="ff"/>
-						</p>
+						<tr>
+							<td>
+								<strong>@@overdue_notification_fee@@</strong>
+								<xsl:value-of select="notification_data/overdue_notification_fee_amount/normalized_sum"/>&#160;<xsl:value-of select="notification_data/overdue_notification_fee_amount/currency"/>&#160;<xsl:value-of select="ff"/>
+							</td>
+						</tr>
 					</xsl:if>
+					<br />
+					<br />
+					@@additional_info_1@@
+					<br />
+					@@additional_info_2@@
+					<br />
 
-					<p>@@additional_info_1@@</p>
-					<p>@@additional_info_2@@</p>
-
-	<p><span>@@sincerely@@</span><br />
-	<span>@@department@@</span></p>
-</div>
+					<table role='presentation' >
+						<tr><td>@@sincerely@@</td></tr>
+						<tr><td>@@department@@</td></tr>
+					</table>
+				</table>
+				<br />
 
 				<xsl:call-template name="lastFooter" /> <!-- footer.xsl -->
 			</body>

@@ -12,18 +12,8 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 <xsl:include href="recordTitle.xsl" />
 <xsl:template match="/">
 	<html>
-		<xsl:if test="notification_data/languages/string">
-			<xsl:attribute name="lang">
-				<xsl:value-of select="notification_data/languages/string"/>
-			</xsl:attribute>
-		</xsl:if>
-
 		<head>
-			<title>
-				<xsl:value-of select="notification_data/general_data/subject"/>
-			</title>
-
-			<xsl:call-template name="generalStyle" />
+		<xsl:call-template name="generalStyle" />
 		</head>
 
 			<body>
@@ -37,39 +27,39 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
 			<div class="messageArea">
 				<div class="messageBody">
-					 <table role='presentation'  cellspacing="0" cellpadding="5" border="0">
+					 <table cellspacing="0" cellpadding="5" border="0">
 
 						<tr>
 							<td>
-								<strong>@@course_code@@: </strong>
+								<b>@@course_code@@: </b>
 								<xsl:value-of select="notification_data/course/code"/>
 							</td>
 						</tr>
 
 						<tr>
 							<td>
-								<strong>@@course_name@@: </strong>
+								<b>@@course_name@@: </b>
 								<xsl:value-of select="notification_data/course/name"/>
 							</td>
 						</tr>
 
 						<tr>
 							<td>
-								<strong>@@course_department@@: </strong>
+								<b>@@course_department@@: </b>
 								<xsl:value-of select="notification_data/department"/>
 							</td>
 						</tr>
 
 						<tr>
 							<td>
-								<strong>@@reading_list_code@@: </strong>
+								<b>@@reading_list_code@@: </b>
 								<xsl:value-of select="notification_data/reading_list/code"/>
 							</td>
 						</tr>
 
 						<tr>
 							<td>
-								<strong>@@reading_list_name@@: </strong>
+								<b>@@reading_list_name@@: </b>
 								<xsl:value-of select="notification_data/reading_list/name"/>
 							</td>
 						</tr>
@@ -77,7 +67,7 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 						<xsl:if  test="notification_data/reading_list/assignee != ''" >
 							<tr>
 								<td>
-									<strong>@@reading_list_assignee@@: </strong>
+									<b>@@reading_list_assignee@@: </b>
 									<xsl:value-of select="notification_data/reading_list/assignee"/>
 								</td>
 							</tr>
@@ -87,7 +77,7 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 							<br></br>
 
 							<tr>
-							  <td><strong>@@item_barcode@@: </strong><img src="cid:{concat(concat('Barcode',position()),'.png')}" alt="{concat('Barcode',position())}" /></td>
+							  <td><b>@@item_barcode@@: </b><img src="cid:{concat(concat('Barcode',position()),'.png')}" alt="{concat('Barcode',position())}" /></td>
 							</tr>
 
 							<tr>
@@ -96,24 +86,43 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
 							<tr>
 								<td>
-									<strong>@@library@@: </strong>
+									<b>@@library@@: </b>
 									<xsl:value-of select="library_name"/>
 								</td>
 							</tr>
 
 							<tr>
-								<td><strong>@@location@@: </strong><xsl:value-of select="location_name"/></td>
+								<td><b>@@location@@: </b><xsl:value-of select="location_name"/></td>
 							</tr>
+
+<!--
 
 							<xsl:if  test="call_number" >
 								<tr>
-									<td><strong>@@call_number@@: </strong><xsl:value-of select="call_number"/></td>
+									<td><b>@@call_number@@: </b><xsl:value-of select="call_number"/></td>
 								</tr>
 							</xsl:if>
+-->
+<xsl:choose>
+							<xsl:when  test="alt_call_number" >
+								<tr>
+									<td><b>@@call_number@@: </b><xsl:value-of select="alt_call_number"/></td>
+								</tr>
+							</xsl:when>
+													<xsl:otherwise>
+														
+															<td>
+																
+																<xsl:value-of select="call_number"/>
+																
+															</td>
+														
+													</xsl:otherwise>
+</xsl:choose>
 
 							<xsl:if  test="shelving_location/string" >
 								<tr>
-									<td><strong>@@shelving_location_for_item@@: </strong>
+									<td><b>@@shelving_location_for_item@@: </b>
 									 <xsl:for-each select="shelving_location/string">
 										<xsl:value-of select="."/>
 									 &#160;

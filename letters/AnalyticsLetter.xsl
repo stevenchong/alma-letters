@@ -9,7 +9,18 @@
 	<xsl:include href="recordTitle.xsl" />
 	<xsl:template match="/">
 		<html>
+
+			<xsl:if test="notification_data/languages/string">
+				<xsl:attribute name="lang">
+					<xsl:value-of select="notification_data/languages/string"/>
+				</xsl:attribute>
+			</xsl:if>
+
 			<head>
+				<title>
+					<xsl:value-of select="notification_data/general_data/subject"/>
+				</title>
+
 				<xsl:call-template name="generalStyle" />
 			</head>
 			<body>
@@ -23,25 +34,38 @@
 
 				<div class="messageArea">
 					<div class="messageBody">
-						<table cellspacing="0" cellpadding="5" border="0">
+						<table role='presentation'  cellspacing="0" cellpadding="5" border="0">
 							<tr>
 								<td>
-									@@letterText@@
+									<xsl:choose>
+										<xsl:when test="/notification_data/report_deep_link != ''">
+											@@deepLinkLetterText@@
+										</xsl:when>
+										<xsl:otherwise>
+											@@letterText@@
+										</xsl:otherwise>
+									</xsl:choose>
 									&#160;
-									<b>
+									<strong>
 										<xsl:value-of select="/notification_data/report_name" />
-									</b>
-								
-
+									</strong>
+									<xsl:choose>
+										<xsl:when test="/notification_data/report_deep_link != ''">
+											<br/><br/>
+											<xsl:element name="a">
+												<xsl:attribute name="href">
+													<xsl:value-of select="/notification_data/report_deep_link"/>
+												</xsl:attribute>
+												<xsl:value-of select="/notification_data/report_deep_link"/>
+											</xsl:element>
+										</xsl:when>
+									</xsl:choose>
 								</td>
 							</tr>
 						</table>
 					</div>
 				</div>
-				<!-- footer.xsl -->
-<xsl:call-template name="lastFooter" /> 
-<xsl:call-template name="myAccount" />
-<xsl:call-template name="contactUs" />
+				<xsl:call-template name="lastFooter" /> <!-- footer.xsl -->
 			</body>
 		</html>
 	</xsl:template>

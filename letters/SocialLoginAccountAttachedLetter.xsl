@@ -8,19 +8,31 @@
 <xsl:include href="style.xsl" />
 <xsl:include href="recordTitle.xsl" />
 <xsl:template match="/">
-    <html lang="en" dir="ltr">
-        <head>
-            <title><xsl:value-of select="notification_data/general_data/subject"/></title>
+	<html>
+			<xsl:if test="notification_data/languages/string">
+				<xsl:attribute name="lang">
+					<xsl:value-of select="notification_data/languages/string"/>
+				</xsl:attribute>
+			</xsl:if>
+
+		<head>
+				<title>
+					<xsl:value-of select="notification_data/general_data/subject"/>
+				</title>
+
 			<xsl:call-template name="generalStyle" />
 		</head>
 		<body>
 			<xsl:call-template name="head" /> <!-- header.xsl -->
 			<xsl:call-template name="senderReceiver" /> <!-- SenderReceiver.xsl -->
-
+			<br/>
 			<xsl:call-template name="toWhomIsConcerned" /> <!-- mailReason.xsl -->
-
+			<div class="messageArea">
 				<div class="messageBody">
-					<p>@@bodyTextBeforeLink@@<br/>
+					<table role='presentation'  cellspacing="0" cellpadding="5" border="0">
+		              <tr>
+		              	<td>
+							@@bodyTextBeforeLink@@<br/>
 						<xsl:if test="notification_data/alma_social_login_url !=''">
 							<a>
 		                        <xsl:attribute name="href">
@@ -29,12 +41,36 @@
 								@@linkLabel@@</a>
 							@@bodyTextAfterLink@@
 						</xsl:if>
-		      </p>
-					<p>@@signature@@<br />
-						<xsl:value-of select="notification_data/institution/name" /></p>
+		                </td>
+		              </tr>
+		            </table>
+					<table role='presentation' >
+						<tr>
+							<td>@@signature@@</td>
+						</tr>
+						<tr>
+							<td>
+								<xsl:value-of select="notification_data/institution/name" />
+							</td>
+						</tr>
+						<xsl:if test="notification_data/institution/address/city !=''">
+							<tr>
+								<td>
+									<xsl:value-of select="notification_data/institution/address/city" />
+								</td>
+							</tr>
+						</xsl:if>
+						<xsl:if test="notification_data/institution/address/country !=''">
+							<tr>
+								<td>
+									<xsl:value-of select="notification_data/institution/address/country" />
+								</td>
+							</tr>
+						</xsl:if>
+					</table>
+		          </div>
 				</div>
-			  <!-- footer.xsl -->
-<xsl:call-template name="lastFooter" />
+			<xsl:call-template name="lastFooter" /> <!-- footer.xsl -->
 		</body>
 	</html>
 </xsl:template>

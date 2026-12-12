@@ -45,18 +45,9 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 						<table role='presentation'  cellspacing="0" cellpadding="5" border="0">
 
 							<tr>
-								<xsl:if test="notification_data/recall_cancelled = 'true'">
-
-									<td>
-										<strong>@@recall_cancel_message@@</strong>
-									</td>
-
-								</xsl:if>
-								<xsl:if test="notification_data/recall_cancelled != 'true'">
-									<td>
-										<strong>@@recall_message@@</strong>
-									</td>
-								</xsl:if>
+								<td>
+									<strong>@@recall_message@@</strong>
+								</td>
 							</tr>
 
 						</table>
@@ -76,8 +67,10 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 							<tr>
 								<td><xsl:value-of select="notification_data/request/display/title"/></td>
 								<td><xsl:value-of select="notification_data/request/display/author"/></td>
-								<td><xsl:value-of select="notification_data/original_due_date"/></td>
-								<td><xsl:value-of select="notification_data/request/due_date"/></td>
+						<!--		<td><xsl:value-of select="notification_data/original_due_date"/></td>  -->
+								<td><xsl:value-of select="concat(substring(notification_data/original_due_date, 4, 2), '/', substring(notification_data/original_due_date, 1, 2), '/', substring(notification_data/original_due_date, 7, 4))"/></td>
+						<!--		<td><xsl:value-of select="notification_data/request/due_date"/></td>  -->
+								<td><xsl:value-of select="concat(substring(notification_data/request/due_date, 4, 2), '/', substring(notification_data/request/due_date, 1, 2), '/', substring(notification_data/request/due_date, 7, 4))"/></td>
 							</tr>
 
 
@@ -106,10 +99,11 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 							</tr>
 							<tr>
 								<td>
-									<xsl:value-of select="notification_data/library/name" />
+									<!-- <xsl:value-of select="notification_data/library/name" /> -->
+									Interlibrary Services
 								</td>
 							</tr>
-							<xsl:if test="notification_data/library/address/line1 !=''">
+<!-- 							<xsl:if test="notification_data/library/address/line1 !=''">
 								<tr>
 									<td>
 										<xsl:value-of select="notification_data/library/address/line1" />
@@ -158,7 +152,17 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 									</td>
 								</tr>
 
-							</xsl:if>
+							</xsl:if> -->
+								<tr>
+									<td>
+										
+									</td>
+								</tr>
+								<tr>
+									<td>
+										Library Hours: http://www.lib.berkeley.edu/hours
+									</td>
+								</tr>
 						</table>
 					</div>
 				</div>

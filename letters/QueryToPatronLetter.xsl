@@ -22,6 +22,7 @@
 
 				<xsl:call-template name="generalStyle" />
 			</head>
+
 			<body>
 				<xsl:attribute name="style">
 					<xsl:call-template name="bodyStyleCss" />
@@ -30,67 +31,21 @@
 				<xsl:call-template name="head" />
 				<!-- header.xsl -->
 
-				<table role='presentation'  cellspacing="0" cellpadding="5" border="0">
-					<xsl:choose>
-						<xsl:when test="notification_data/query_type = 'Type_1_query_name'">
-							<tr>
-								<td>
-									<h3>@@Type_1_header@@</h3>
-								</td>
-							</tr>
-						</xsl:when>
-						<xsl:when test="notification_data/query_type = 'Type_2_query_name'">
-							<tr>
-								<td>
-									<h3>@@Type_2_header@@</h3>
-								</td>
-							</tr>
-						</xsl:when>
-						<xsl:when test="notification_data/query_type = 'Type_3_query_name'">
-							<tr>
-								<td>
-									<h3>@@Type_3_header@@</h3>
-								</td>
-							</tr>
-						</xsl:when>
-						<xsl:when test="notification_data/query_type = 'Type_4_query_name'">
-							<tr>
-								<td>
-									<h3>@@Type_4_header@@</h3>
-								</td>
-							</tr>
-						</xsl:when>
-						<xsl:when test="notification_data/query_type = 'Type_5_query_name'">
-							<tr>
-								<td>
-									<h3>@@Type_5_header@@</h3>
-								</td>
-							</tr>
-						</xsl:when>
-						<xsl:otherwise>
-							<tr>
-								<td>
-									<h3>@@Type_1_header@@</h3>
-								</td>
-							</tr>
-						</xsl:otherwise>
-					</xsl:choose>
-				</table>
+		                <xsl:call-template name="toWhomIsConcerned" /> <!-- mailReason.xsl -->
 
-				<div class="messageArea">
+					<div class="messageArea">
 					<div class="messageBody">
-                                                 <table role='presentation' >
-							<xsl:if test="notification_data/query_note !=''">
-								<tr>
-									<td>
-										<xsl:value-of select="notification_data/query_note" />
-									</td>
-								</tr>
-							</xsl:if>
+						<table role='presentation'  cellspacing="0" cellpadding="5" border="0">
 
+							<tr>
+								<td>
+									@@requested@@:
+
+								</td>
+
+							</tr>
 						</table>
-                                               <br />
-
+						<br />
 						<table role='presentation'  cellspacing="0" cellpadding="5" border="0">
 
 							<xsl:attribute name="style">
@@ -399,16 +354,70 @@
 						</table>
 						<br />
 
-
 						<table role='presentation' >
 
 							<tr>
-								<td>@@Type_1_Sincerely@@,</td>
+								<td>@@query_to_patron@@: </td>
+							</tr>
+							<xsl:choose>
+								<xsl:when test="notification_data/query_type = 'Type_1_query_name'">
+									<tr>
+										<td>@@Type_1_query_line_1@@</td>
+									</tr>
+									<tr>
+										<td>@@Type_1_query_line_2@@</td>
+									</tr>
+									<tr>
+										<td>@@Type_1_query_line_3@@</td>
+									</tr>
+								</xsl:when>
+								<xsl:when test="notification_data/query_type = 'Type_2_query_name'">
+									<tr>
+										<td>@@Type_2_query_line_1@@</td>
+									</tr>
+									<tr>
+										<td>@@Type_2_query_line_2@@</td>
+									</tr>
+									<tr>
+										<td>@@Type_2_query_line_3@@</td>
+									</tr>
+								</xsl:when>
+								<xsl:otherwise>
+									<tr>
+										<td>@@Type_1_query_line_1@@</td>
+									</tr>
+									<tr>
+										<td>@@Type_1_query_line_2@@</td>
+									</tr>
+									<tr>
+										<td>@@Type_1_query_line_3@@</td>
+									</tr>
+								</xsl:otherwise>
+							</xsl:choose>
+
+						</table>
+						<br />
+						<table role='presentation' >
+							<xsl:if test="notification_data/query_note !=''">
+								<tr>
+									<td>
+										<strong> @@query_note@@: </strong>
+										<xsl:value-of select="notification_data/query_note" />
+									</td>
+								</tr>
+							</xsl:if>
+
+						</table>
+						<br />
+						<table role='presentation' >
+
+							<tr>
+								<td>@@Type_1_Sincerely@@</td>
 							</tr>
 							<xsl:if test="notification_data/library/name !=''">
 								<tr>
 									<td>
-										UCSC ILL
+										<xsl:value-of select="notification_data/library/name" />
 									</td>
 								</tr>
 							</xsl:if>
@@ -470,6 +479,16 @@
 								</tr>
 
 							</xsl:if>
+								<tr>
+									<td>
+										
+									</td>
+								</tr>
+								<tr>
+									<td>
+										Library Hours: http://www.lib.berkeley.edu/hours
+									</td>
+								</tr>
 						</table>
 					</div>
 				</div>

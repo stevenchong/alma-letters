@@ -45,7 +45,17 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 								<xsl:value-of select="notification_data/message"/>
 							</td>
 						</tr>
+						<tr>
+							<td>
 
+							</td>
+						</tr>
+						<tr>
+							<td>
+			
+								Library Hours: http://www.lib.berkeley.edu/hours
+							</td>
+						</tr>
 					</table>
 				</div>
 			</div>

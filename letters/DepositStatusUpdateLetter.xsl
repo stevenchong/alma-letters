@@ -71,6 +71,8 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 			<table role='presentation' >
 				<tr><td>@@sincerely@@</td></tr>
 				<tr><td>@@department@@</td></tr>
+<tr><td></td></tr>
+<tr><td>Library Hours: http://www.lib.berkeley.edu/hours</td></tr>
 			</table>
 
           </div>

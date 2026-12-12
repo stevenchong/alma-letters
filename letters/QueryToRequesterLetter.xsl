@@ -11,7 +11,17 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
 <xsl:template match="/">
 	<html>
+			<xsl:if test="notification_data/languages/string">
+				<xsl:attribute name="lang">
+					<xsl:value-of select="notification_data/languages/string"/>
+				</xsl:attribute>
+			</xsl:if>
+
 		<head>
+				<title>
+					<xsl:value-of select="notification_data/general_data/subject"/>
+				</title>
+
 		<xsl:call-template name="generalStyle" />
 		</head>
 
@@ -25,7 +35,7 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
 				<br />
 				<xsl:call-template name="toWhomIsConcerned" /> <!-- mailReason.xsl -->
-				<table cellspacing="0" cellpadding="5" border="0">
+				<table role='presentation'  cellspacing="0" cellpadding="5" border="0">
 					<tr>
 						<td>
 						<xsl:value-of select="notification_data/message_body" disable-output-escaping="yes"/>
@@ -35,14 +45,14 @@ xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
 				</table>
 				<br />
-				<table>
+				<table role='presentation' >
 						<tr><td>@@sincerely@@</td></tr>
 						<tr><td>@@department@@</td></tr>
+<tr><td></td></tr>
+<tr><td>Library Hours: http://www.lib.berkeley.edu/hours</td></tr>
 				</table>
- <!-- footer.xsl -->
-				<xsl:call-template name="lastFooter" />
-                                <xsl:call-template name="contactUs" />
-                                <xsl:call-template name="myAccount" /> 
+
+				<xsl:call-template name="lastFooter" /> <!-- footer.xsl -->
 			</body>
 	</html>
 </xsl:template>
